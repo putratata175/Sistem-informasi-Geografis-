@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>SIG - KAB KENDAL</title>
+</head>
+<body>
+
+    <div class="sidebar">
+    <div class="sidebar-header">
+        <h2>SIG</h2>
+        <p>Penerima Bantuan Kab Kendal</p>
+    </div>
+
+    <ul class="sidebar-menu">
+         <li class="active">
+            <a href="index.html">
+                <i class="fa fa-home"></i> Dashboard
+            </a>
+        </li>
+        <li>
+            <a href="pemetaan.html">
+                <i class="fa fa-map"></i> Pemetaan
+            </a>
+        </li>
+        <li class="back-menu">
+        <a href="index.html">
+            ← Kembali
+        </a>
+    </li>
+
+</ul>
+</div>
+<div class="main-content">
+    <div class="topbar">
+        <h1>Dashboard</h1>
+    </div>
+
+    <main class="content">
+      <section id="page-dashboard" class="page active dashboard-content">
+
+  <!-- ROW 1 : TOP SUMMARY -->
+  <div class="summary-row">
+    <div class="stat-card red">
+      <p>PKH Tertinggi</p>
+      <h5>Patean</h5>
+      <h3>3.350</h3>
+    </div>
+
+    <div class="stat-card blue">
+      <p>KIS APBN Tertinggi</p>
+      <h5>Patean</h5>
+      <h3>27.413</h3>
+    </div>
+
+    <div class="stat-card green">
+      <p>Jamkesda Tertinggi</p>
+      <h5>Pegandon</h5>
+      <h3>5.114</h3>
+    </div>
+
+    <div class="stat-card orange">
+      <p>Total Tertinggi</p>
+      <h5>Sukorejo</h5>
+      <h3>34.546</h3>
+    </div>
+  </div>
+
+  <!-- ROW 2 : CHART -->
+  <div class="chart-row">
+
+    <div class="chart-card large">
+      <h6>Grafik Batang Bantuan per Kecamatan</h6>
+      <canvas id="barAll"></canvas>
+    </div>
+
+    <div class="chart-card small">
+      <h6>Perbandingan Total Bantuan</h6>
+      <canvas id="donutAll"></canvas>
+     </div>
+    </div>
+   </section>
+  </main>
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+/* ===============================
+   DATA
+================================ */
+const kecamatan = [
+  "Plantungan","Sukorejo","Patean","Singorojo","Limbangan",
+  "Boja","Kaliwungu","Kaliwungu Selatan","Brangsong","Pegandon",
+  "Ngampel","Gemuh","Ringinarum","Weleri","Rowosari",
+  "Kangkung","Cepiring","Patebon","Kendal"
+];
+
+const dataPKH = [
+  2800,2600,3100,2300,1500,
+  2700,1900,2200,1800,1600,
+  2100,2600,2000,2500,2800,
+  2300,2100,2400,1700
+];
+
+const dataKIS = [
+  22000,27000,20000,22000,13000,
+  24500,16500,17500,20000,14500,
+  12500,26000,17500,23000,25500,
+  20000,17500,19500,14000
+];
+
+const dataJamkesda = [
+  3400,4800,3900,3300,2100,
+  4500,2900,2500,3300,5100,
+  2600,3400,4200,1500,2700,
+  2200,2400,4800,1600
+];
+
+/* ===============================
+   GRAFIK BATANG
+================================ */
+new Chart(document.getElementById("barAll"), {
+  type: "bar",
+  data: {
+    labels: kecamatan,
+    datasets: [
+      {
+        label: "PKH",
+        data: dataPKH,
+        backgroundColor: "#e63946"
+      },
+      {
+        label: "KIS APBN",
+        data: dataKIS,
+        backgroundColor: "#1565ff"
+      },
+      {
+        label: "Jamkesda",
+        data: dataJamkesda,
+        backgroundColor: "#198754"
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "top"
+      }
+    },
+    scales: {
+      x: {
+        ticks: {
+          maxRotation: 60,
+          minRotation: 60
+        }
+      },
+      y: {
+        beginAtZero: true,
+        grid: {
+          color: "#eee"
+        }
+      }
+    }
+  }
+});
+
+/* ===============================
+   DONUT TOTAL
+================================ */
+const totalPKH = dataPKH.reduce((a, b) => a + b, 0);
+const totalKIS = dataKIS.reduce((a, b) => a + b, 0);
+const totalJamkesda = dataJamkesda.reduce((a, b) => a + b, 0);
+
+new Chart(document.getElementById("donutAll"), {
+  type: "doughnut",
+  data: {
+    labels: ["PKH", "KIS APBN", "Jamkesda"],
+    datasets: [{
+      data: [totalPKH, totalKIS, totalJamkesda],
+      backgroundColor: ["#e63946", "#1565ff", "#198754"]
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: "65%",
+    plugins: {
+      legend: {
+        position: "top"
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
